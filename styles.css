@@ -48,6 +48,12 @@ header {
     justify-content: end;
 }
 
+#profile-picture {
+    object-fit: cover;
+    height: 80px;
+    width: 80px;
+}
+
 main {
     grid-area: main;
 }
