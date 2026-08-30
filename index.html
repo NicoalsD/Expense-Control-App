@@ -1,72 +1,126 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Expense Control App</title>
+    <link rel="stylesheet" href="styles.css">
 </head>
+
 <body>
     <header>
-        <h1>Expense Control App</h1>
-        <p>Track and log your expenses</p>
+        <img src="https://avatars.githubusercontent.com/u/72249363?v=4">
     </header>
-    
+
+    <aside>
+        <h1 id="app-title">Expense Control App</h1>
+        <p id="app-subtitle">Track and log your expenses</p>
+        <button id="add-transaction-button">Add Transtaction</button>
+    </aside>
+
     <main>
         <h2>Overview</h2>
         <section>
             <h3>Account details</h3>
-            <dl>
-                <dt>Account name</dt>
-                <dd>Content</dd>
-
-                <dt>Account type</dt>
-                <dd>Contenido</dd>
-
-                <dt>Balance</dt>
-                <dd>Content</dd>
+            <dl id="account-details">
+                <!-- Aqui iria el tipo de cuenta de la cuenta, nombre del dueño de la cuenta -->
             </dl>
         </section>
 
-        <section>
-            <h3>Income resume</h3>
-            <dl>
-                <dt>Account type</dt>
-                <dd>Contenido</dd>
+        <section class="summary-container">
+            <dl class="summary-card">
+                <dt>Income summary</dt>
+                <dd>Amount</dd>
             </dl>
 
-            <h3>Expenses resume</h3>
-            <dl>
-                <dt>Balance</dt>
-                <dd>Content</dd>
+            <dl class="summary-card">
+                <dt>Expense summary</dt>
+                <dd>Amount</dd>
             </dl>
 
-            <h3>Total balance</h3>
-            <dl>
-                <dt>Balance</dt>
-                <dd>Content</dd>
+            <dl class="summary-card" id="total-balance-container">
+                <dt>Total Balance</dt>
+                <dd>Amount</dd>
             </dl>
         </section>
 
-        <section>
+        <section id="transaction-log">
             <h3>Transactions log</h3>
-            <ul>
-                <li>
-                </li>
-            </ul>
+            <table id="transaction-table">
+                <tr id="transaction-table-columns">
+                    <th>Date</th>
+                    <th>Category</th>
+                    <th>Description</th>
+                    <th>Mount</th>
+                </tr>
+                <tr class="transaction-table-rows">
+                    <td class="transaction-date">XX/XX/XXXX</td>
+                    <td class="transaction-category">Food</td>
+                    <td class="transaction-desciption">A bread</td>
+                    <td class="transaction-mount">COP XXXX </td>
+                </tr>
+                </tr>
+            </table>
         </section>
 
-        <section>
-            <h3>Actions</h3>
-            <button id="add-income-button">Add income</button>
-            <button>Add expense</button>
-        </section>
 
-        <dialog id="add-income-dialog">
-            <form id="add-income-form">
-                <h2>Add income</h2>
-                <label>Add income</label>
-                <input type="text">
-                <button type="submit">Add</button>
+
+        <dialog id="add-transaction-dialog">
+            <h2>Transaction</h2>    
+            <form id="add-transaction-form">
+
+                <div>
+                    <!-- <label for="transaction-type-selector">Select type of Transaction</label>
+                    <select id="transaction-type-selector">
+                        <option>Income</option>
+                        <option>Expense</option>
+                    </select> -->
+
+                    <input type="radio" id="income" name="transaction-type">
+                    <label 
+                    for="income">Income</label>
+                </div>
+
+                <div>
+                    <input type="radio" id="expense" name="transaction-type">
+                    <label for="expense">Expense</label>
+                </div>
+
+                <div>
+                    <label for="date-selector">Date</label>
+                    <input type="date" id="date-selector">
+                </div>
+                
+                <div>
+
+                    <label for="category-selector">Select category</label>
+                    <select id="category-selector">
+                        <option></option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="description-input">Description</label>
+                    <input type="text" id="description-input">
+                </div>
+                
+                <div>
+                    <label for="amount-input">Amount</label>
+                    <input id="amount-input" type="number">
+                </div>
+
+                <div>
+                    <label for="account-selector">Select account</label>
+                    <select id="account-selector">
+                        <option></option>
+                    </select>
+                </div>
+
+                <div>
+                    <button type="submit">Cancel</button>
+                    <button type="submit">Add transaction</button>
+                </div>
             </form>
         </dialog>
     </main>
@@ -76,4 +130,5 @@
     </footer>
     <script src="script.js"></script>
 </body>
+
 </html>
